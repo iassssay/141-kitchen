@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --bg-map: #E8EAE6;
+    --surface-panel: #FFFFFF;
+    --surface-card: #F7F8F7;
+    --ink-primary: #1C1D1F;
+    --ink-secondary: #686D76;
+    --ink-muted: #9AA0A6;
+    --accent-lime: #C4F042;
+    --accent-lavender: #E6D6FA;
+    --accent-terracotta: #E85D2A;
+    --accent-amber: #F59E0B;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+/* Reference 1 Nordic Minimalist Warm/Cool Sage-Gray Map Styling */
+.leaflet-container {
+  background: #E8EAE6 !important;
+  font-family: 'Inter', 'Noto Sans TC', sans-serif !important;
+  outline: none;
+}
+
+.kitchen-map-tiles {
+  filter: grayscale(86%) sepia(9%) hue-rotate(36deg) brightness(1.06) contrast(0.92);
+}
+
+/* Custom Scrollbar for Drawer */
+.drawer-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.drawer-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.drawer-scroll::-webkit-scrollbar-thumb {
+  background: rgba(28, 29, 31, 0.14);
+  border-radius: 9999px;
+}
+.drawer-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(28, 29, 31, 0.28);
+}
+
+/* Crisp custom tooltips */
+.kitchen-tooltip {
+  background: #1C1D1F !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18) !important;
+}
+.kitchen-tooltip::before {
+  border-top-color: #1C1D1F !important;
+}
+
+/* Floating Panel Shadow matching Reference 1 */
+.floating-panel {
+  background: #FFFFFF;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(28, 29, 31, 0.06);
+}
+
+.floating-btn {
+  background: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(28, 29, 31, 0.07);
+}
+
+/* Pulse animation for store flagship marker & active rider */
+@keyframes soft-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.store-pulse-ring {
+  animation: soft-pulse 2.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+/* Striped hatch for cannibalized H3 cells */
+.cannibal-hex-path {
+  stroke-dasharray: 5 3;
+}
