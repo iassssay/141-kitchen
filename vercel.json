@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/tiles/osm/:z/:x/:y.png",
+      "destination": "/api/tile?z=:z&x=:x&y=:y"
+    }
+  ]
+}

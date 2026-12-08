@@ -174,11 +174,32 @@ export function MapCanvas({
       preferCanvas: false, // SVG renderer allows crisp borders & diagonal hatch patterns
     })
 
-    // Same-origin proxied OpenStreetMap tiles (100% compatible with sandboxed Preview iframe CSP + cached in RAM)
-    L.tileLayer('./tiles/osm/{z}/{x}/{y}.png', {
+    // Resilient multi-tier tile loader:
+    // 1. Same-origin proxy (Vite dev/preview middleware locally, /api/tile via vercel.json on Vercel)
+    // 2. Direct OpenStreetMap fallback if hosted on static hosting without proxy
+    // 3. Google Maps zh-TW fallback if OSM throttles
+    const tileSources = [
+      './tiles/osm/{z}/{x}/{y}.png',
+      'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      'https://mt{s}.google.com/vt/lyrs=m&hl=zh-TW&x={x}&y={y}&z={z}',
+    ]
+    let currentSourceIdx = 0
+    let errorCountForCurrentSource = 0
+
+    const baseTileLayer = L.tileLayer(tileSources[0], {
+      subdomains: ['0', '1', '2', '3'],
       maxZoom: 19,
       className: 'kitchen-map-tiles',
     }).addTo(map)
+
+    baseTileLayer.on('tileerror', () => {
+      errorCountForCurrentSource += 1
+      if (errorCountForCurrentSource >= 2 && currentSourceIdx < tileSources.length - 1) {
+        currentSourceIdx += 1
+        errorCountForCurrentSource = 0
+        baseTileLayer.setUrl(tileSources[currentSourceIdx])
+      }
+    })
 
     // Custom panes so layering order matches Figure 1 & Reference 2 cleanly
     map.createPane('waterPane').style.zIndex = '240'
